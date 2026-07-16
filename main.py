@@ -57,28 +57,28 @@ def evaluate_suitability(download_mbps, upload_mbps, ping):
     scores = {}
     
     # 1. General Gaming
-    if ping < 50: scores["Gaming"] = (1.0, "Excellent", ft.colors.GREEN_400)
-    elif ping < 100: scores["Gaming"] = (0.8, "Good", ft.colors.LIGHT_GREEN_400)
-    elif ping < 150: scores["Gaming"] = (0.5, "Fair", ft.colors.ORANGE_400)
-    else: scores["Gaming"] = (0.2, "Poor", ft.colors.RED_400)
+    if ping < 50: scores["Gaming"] = (1.0, "Excellent", ft.Colors.GREEN_400)
+    elif ping < 100: scores["Gaming"] = (0.8, "Good", ft.Colors.LIGHT_GREEN_400)
+    elif ping < 150: scores["Gaming"] = (0.5, "Fair", ft.Colors.ORANGE_400)
+    else: scores["Gaming"] = (0.2, "Poor", ft.Colors.RED_400)
         
     # 2. Video Streaming
-    if download_mbps > 3.0: scores["Streaming"] = (1.0, "Excellent (4K+)", ft.colors.GREEN_400)
-    elif download_mbps > 0.6: scores["Streaming"] = (0.8, "Good (1080p)", ft.colors.LIGHT_GREEN_400)
-    elif download_mbps > 0.2: scores["Streaming"] = (0.5, "Fair (SD)", ft.colors.ORANGE_400)
-    else: scores["Streaming"] = (0.2, "Poor (Buffering)", ft.colors.RED_400)
+    if download_mbps > 3.0: scores["Streaming"] = (1.0, "Excellent (4K+)", ft.Colors.GREEN_400)
+    elif download_mbps > 0.6: scores["Streaming"] = (0.8, "Good (1080p)", ft.Colors.LIGHT_GREEN_400)
+    elif download_mbps > 0.2: scores["Streaming"] = (0.5, "Fair (SD)", ft.Colors.ORANGE_400)
+    else: scores["Streaming"] = (0.2, "Poor (Buffering)", ft.Colors.RED_400)
 
     # 3. Video Calls
-    if download_mbps > 1.0 and upload_mbps > 1.0 and ping < 100: scores["Calls"] = (1.0, "Excellent", ft.colors.GREEN_400)
-    elif download_mbps > 0.4 and upload_mbps > 0.4 and ping < 150: scores["Calls"] = (0.7, "Good", ft.colors.LIGHT_GREEN_400)
-    elif download_mbps > 0.1 and upload_mbps > 0.1: scores["Calls"] = (0.4, "Fair", ft.colors.ORANGE_400)
-    else: scores["Calls"] = (0.2, "Poor", ft.colors.RED_400)
+    if download_mbps > 1.0 and upload_mbps > 1.0 and ping < 100: scores["Calls"] = (1.0, "Excellent", ft.Colors.GREEN_400)
+    elif download_mbps > 0.4 and upload_mbps > 0.4 and ping < 150: scores["Calls"] = (0.7, "Good", ft.Colors.LIGHT_GREEN_400)
+    elif download_mbps > 0.1 and upload_mbps > 0.1: scores["Calls"] = (0.4, "Fair", ft.Colors.ORANGE_400)
+    else: scores["Calls"] = (0.2, "Poor", ft.Colors.RED_400)
 
     # 4. Web Browsing
-    if download_mbps > 2.0: scores["Browsing"] = (1.0, "Excellent", ft.colors.GREEN_400)
-    elif download_mbps > 0.5: scores["Browsing"] = (0.8, "Good", ft.colors.LIGHT_GREEN_400)
-    elif download_mbps > 0.1: scores["Browsing"] = (0.5, "Fair", ft.colors.ORANGE_400)
-    else: scores["Browsing"] = (0.2, "Poor", ft.colors.RED_400)
+    if download_mbps > 2.0: scores["Browsing"] = (1.0, "Excellent", ft.Colors.GREEN_400)
+    elif download_mbps > 0.5: scores["Browsing"] = (0.8, "Good", ft.Colors.LIGHT_GREEN_400)
+    elif download_mbps > 0.1: scores["Browsing"] = (0.5, "Fair", ft.Colors.ORANGE_400)
+    else: scores["Browsing"] = (0.2, "Poor", ft.Colors.RED_400)
     
     return scores
 
@@ -103,22 +103,22 @@ def main(page: ft.Page):
         )
 
     # HEADER
-    header = ft.Text("Network Dashboard", size=28, weight=ft.FontWeight.BOLD, color=ft.colors.WHITE)
+    header = ft.Text("Network Dashboard", size=28, weight=ft.FontWeight.BOLD, color=ft.Colors.WHITE)
     
     # NETWORK INFO SECTION
     info_column = ft.Column(spacing=10)
     
-    def info_row(icon, title, value, color=ft.colors.BLUE_400):
+    def info_row(icon, title, value, color=ft.Colors.BLUE_400):
         return ft.Row([
             ft.Icon(icon, color=color, size=24),
             ft.Column([
-                ft.Text(title, size=12, color=ft.colors.GREY_400, weight=ft.FontWeight.W_500),
-                ft.Text(value, size=16, color=ft.colors.WHITE, weight=ft.FontWeight.BOLD)
+                ft.Text(title, size=12, color=ft.Colors.GREY_400, weight=ft.FontWeight.W_500),
+                ft.Text(value, size=16, color=ft.Colors.WHITE, weight=ft.FontWeight.BOLD)
             ], spacing=2)
         ])
 
     info_card = GlassCard(ft.Column([
-        ft.Text("Device & Network", size=18, weight=ft.FontWeight.W_600, color=ft.colors.WHITE),
+        ft.Text("Device & Network", size=18, weight=ft.FontWeight.W_600, color=ft.Colors.WHITE),
         ft.Divider(color="#334155"),
         info_column
     ], spacing=15))
@@ -128,27 +128,27 @@ def main(page: ft.Page):
         "Run Speed Test",
         icon=ft.icons.SPEED,
         style=ft.ButtonStyle(
-            color=ft.colors.WHITE,
-            bgcolor=ft.colors.BLUE_600,
+            color=ft.Colors.WHITE,
+            bgcolor=ft.Colors.BLUE_600,
             shape=ft.RoundedRectangleBorder(radius=10),
             padding=ft.padding.all(15)
         )
     )
 
-    download_text = ft.Text("0.00", size=24, weight=ft.FontWeight.BOLD, color=ft.colors.GREEN_400)
-    upload_text = ft.Text("0.00", size=24, weight=ft.FontWeight.BOLD, color=ft.colors.BLUE_400)
-    ping_text = ft.Text("0", size=24, weight=ft.FontWeight.BOLD, color=ft.colors.ORANGE_400)
-    status_text = ft.Text("Ready", size=14, color=ft.colors.GREY_400, italic=True)
+    download_text = ft.Text("0.00", size=24, weight=ft.FontWeight.BOLD, color=ft.Colors.GREEN_400)
+    upload_text = ft.Text("0.00", size=24, weight=ft.FontWeight.BOLD, color=ft.Colors.BLUE_400)
+    ping_text = ft.Text("0", size=24, weight=ft.FontWeight.BOLD, color=ft.Colors.ORANGE_400)
+    status_text = ft.Text("Ready", size=14, color=ft.Colors.GREY_400, italic=True)
 
     speed_card = GlassCard(ft.Column([
-        ft.Text("Speed Test", size=18, weight=ft.FontWeight.W_600, color=ft.colors.WHITE),
+        ft.Text("Speed Test", size=18, weight=ft.FontWeight.W_600, color=ft.Colors.WHITE),
         ft.Divider(color="#334155"),
         ft.Row([
-            ft.Column([ft.Text("Download (MB/s)", size=12, color=ft.colors.GREY_400), download_text], alignment=ft.MainAxisAlignment.CENTER, horizontal_alignment=ft.CrossAxisAlignment.CENTER),
+            ft.Column([ft.Text("Download (MB/s)", size=12, color=ft.Colors.GREY_400), download_text], alignment=ft.MainAxisAlignment.CENTER, horizontal_alignment=ft.CrossAxisAlignment.CENTER),
             ft.Container(width=1, height=40, bgcolor="#334155"),
-            ft.Column([ft.Text("Upload (MB/s)", size=12, color=ft.colors.GREY_400), upload_text], alignment=ft.MainAxisAlignment.CENTER, horizontal_alignment=ft.CrossAxisAlignment.CENTER),
+            ft.Column([ft.Text("Upload (MB/s)", size=12, color=ft.Colors.GREY_400), upload_text], alignment=ft.MainAxisAlignment.CENTER, horizontal_alignment=ft.CrossAxisAlignment.CENTER),
             ft.Container(width=1, height=40, bgcolor="#334155"),
-            ft.Column([ft.Text("Ping (ms)", size=12, color=ft.colors.GREY_400), ping_text], alignment=ft.MainAxisAlignment.CENTER, horizontal_alignment=ft.CrossAxisAlignment.CENTER),
+            ft.Column([ft.Text("Ping (ms)", size=12, color=ft.Colors.GREY_400), ping_text], alignment=ft.MainAxisAlignment.CENTER, horizontal_alignment=ft.CrossAxisAlignment.CENTER),
         ], alignment=ft.MainAxisAlignment.SPACE_EVENLY),
         ft.Container(height=10),
         ft.Row([speed_button, status_text], alignment=ft.MainAxisAlignment.SPACE_BETWEEN)
@@ -157,7 +157,7 @@ def main(page: ft.Page):
     # SUITABILITY SECTION
     suitability_column = ft.Column(spacing=15)
     suitability_card = GlassCard(ft.Column([
-        ft.Text("Suitability", size=18, weight=ft.FontWeight.W_600, color=ft.colors.WHITE),
+        ft.Text("Suitability", size=18, weight=ft.FontWeight.W_600, color=ft.Colors.WHITE),
         ft.Divider(color="#334155"),
         suitability_column
     ]), padding=20)
@@ -165,12 +165,12 @@ def main(page: ft.Page):
     suitability_card.visible = False
 
     def create_suitability_row(title, icon):
-        score_text = ft.Text("Waiting...", size=14, color=ft.colors.GREY_400, weight=ft.FontWeight.BOLD)
-        progress = ft.ProgressBar(value=0, color=ft.colors.BLUE_400, bgcolor="#334155", height=8, border_radius=4)
+        score_text = ft.Text("Waiting...", size=14, color=ft.Colors.GREY_400, weight=ft.FontWeight.BOLD)
+        progress = ft.ProgressBar(value=0, color=ft.Colors.BLUE_400, bgcolor="#334155", height=8, border_radius=4)
         
         row = ft.Column([
             ft.Row([
-                ft.Row([ft.Icon(icon, size=18, color=ft.colors.GREY_400), ft.Text(title, size=14, color=ft.colors.WHITE)]),
+                ft.Row([ft.Icon(icon, size=18, color=ft.Colors.GREY_400), ft.Text(title, size=14, color=ft.Colors.WHITE)]),
                 score_text
             ], alignment=ft.MainAxisAlignment.SPACE_BETWEEN),
             progress
@@ -197,10 +197,10 @@ def main(page: ft.Page):
         ssid = get_network_ssid()
 
         info_column.controls.clear()
-        info_column.controls.append(info_row(ft.icons.ROUTER, "Local IP", local_ip, ft.colors.TEAL_400))
-        info_column.controls.append(info_row(ft.icons.PUBLIC, "Public IP", pub_ip, ft.colors.BLUE_400))
-        info_column.controls.append(info_row(ft.icons.FINGERPRINT, "MAC Address", mac, ft.colors.PURPLE_400))
-        info_column.controls.append(info_row(ft.icons.WIFI, "SSID (Network)", ssid, ft.colors.GREEN_400))
+        info_column.controls.append(info_row(ft.icons.ROUTER, "Local IP", local_ip, ft.Colors.TEAL_400))
+        info_column.controls.append(info_row(ft.icons.PUBLIC, "Public IP", pub_ip, ft.Colors.BLUE_400))
+        info_column.controls.append(info_row(ft.icons.FINGERPRINT, "MAC Address", mac, ft.Colors.PURPLE_400))
+        info_column.controls.append(info_row(ft.icons.WIFI, "SSID (Network)", ssid, ft.Colors.GREEN_400))
         page.update()
 
     def run_speed_test_ui(e):
@@ -266,4 +266,4 @@ def main(page: ft.Page):
     load_network_info()
 
 if __name__ == "__main__":
-    ft.app(target=main)
+    ft.run(target=main, view=ft.AppView.WEB_BROWSER)
