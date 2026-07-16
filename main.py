@@ -5,6 +5,7 @@ import urllib.request
 import speedtest
 import time
 import sys
+import certifi
 
 def get_local_ip():
     try:
